@@ -15,39 +15,100 @@ const CategoryPreview = () => {
   }, [])
 
 
-  return (
-    <section className="py-12">
+return (
+    <section className="py-20">
+     
+      <div className="mb-12">
 
-      <div className="grid grid-cols-4 gap-4">
+        <span className="
+          text-[#7d8b72]
+          text-xs
+          tracking-[0.3em]
+          uppercase
+        ">
+          Explora
+        </span>
+
+
+        <h2 className="
+          text-4xl
+          font-serif
+          text-[#3b2a24]
+          mt-3
+        ">
+          Nuestras creaciones
+        </h2>
+
+      </div>
+
+
+      
+      <div className="
+        grid
+        grid-cols-2
+        gap-6
+      ">
+
 
         {
           categories.map((category) => (
 
-            <div 
+            <article
               key={category.id}
               className="
-                border-t-2
-                border-[#b86b52]
-                p-5
-                min-h-[140px]
-                bg-[#f7f1e8]
+                group
+                bg-[#d9c8b3]/40
+                p-8
+                min-h-[190px]
+                flex
+                flex-col
+                justify-end
+                transition-all
+                duration-500
+                hover:bg-[#3b2a24]
               "
             >
 
-              <h3 className="font-serif text-xl text-[#3b2a24]">
+              <h3
+                className="
+                  text-3xl
+                  font-serif
+                  text-[#3b2a24]
+                  uppercase
+                  tracking-wide
+                  transition
+                  duration-500
+                  group-hover:text-[#f7f1e8]
+                "
+              >
                 {category.name}
               </h3>
 
-              <p className="mt-3 text-sm text-gray-700">
+
+              <p
+                className="
+                  mt-3
+                  max-w-sm
+                  text-sm
+                  text-gray-700
+                  leading-relaxed
+                  transition
+                  duration-500
+                  group-hover:text-[#f7f1e8]
+                "
+              >
                 {category.description}
               </p>
 
-            </div>
+
+            </article>
 
           ))
         }
 
+
       </div>
+
 
     </section>
   )
