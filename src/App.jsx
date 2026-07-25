@@ -1,11 +1,25 @@
+import NavBar from "./components/layout/NavBar"
+import{ Routes, Route} from 'react-router-dom'
+import Home from "./pages/Home"
+import Category from "./pages/Category"
+import Checkout from "./pages/Checkout"
+import Cart from "./pages/Cart"
+import ProductDetaill from "./pages/ProductDetaill"
+
+
 function App() {
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center">
-      <h1 className="text-5xl font-bold text-emerald-600">
-        L2 Ancestral 🌿
-      </h1>
-    </div>
-  );
+  <>
+   <NavBar/>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/category/:categoryName" element={<Category />} />
+        <Route path="/product/:id" element={<ProductDetaill />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+      </Routes>ñ
+  </>
+  )
 }
 
-export default App;
+export default App
