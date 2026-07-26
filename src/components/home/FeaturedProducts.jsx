@@ -1,23 +1,13 @@
-import React, { useEffect, useState } from 'react'
-import { getFeaturedProducts } from '../../services/products'
-import ItemList from '../products/ItemList'
+import React from 'react'
+import ItemListContainer from '../../containers/ItemListContainer'
 
 
 const FeaturedProducts = () => {
 
-  const [products, setProducts] = useState([])
 
+return (
 
-  useEffect(() => {
-
-    getFeaturedProducts()
-      .then((data)=> setProducts(data))
-
-  }, [])
-
-
-  return (
- <section className="py-16">
+<section className="py-16">
 
   <div className="text-center mb-10">
 
@@ -30,6 +20,7 @@ const FeaturedProducts = () => {
       Selección de la semana
     </span>
 
+
     <h2 className="
       text-3xl
       font-serif
@@ -40,9 +31,15 @@ const FeaturedProducts = () => {
     </h2>
 
   </div>
-    <ItemList products={products}/> 
- </section>
-  )
+
+
+  <ItemListContainer />
+
+
+</section>
+
+)
+
 }
 
 export default FeaturedProducts

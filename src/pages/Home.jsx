@@ -1,7 +1,7 @@
 import React from 'react'
 import Hero from "../components/home/Hero"
-import CategoryPreview from '../components/home/CategoryPreview'
 import FeaturedProducts from '../components/home/FeaturedProducts'
+import CategoryContainer from '../containers/CategoryContainer'
 
 const Home = () => {
   return (
@@ -9,7 +9,7 @@ const Home = () => {
 
       <Hero />
 
-      <CategoryPreview/>
+      <CategoryContainer/>
 
       <FeaturedProducts/>
 

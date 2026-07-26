@@ -1,29 +1,18 @@
-import React, { useEffect, useState } from 'react'
-import { getCategories } from '../../services/categories'
+import React from 'react'
 
 
-const CategoryPreview = () => {
-
-  const [categories, setCategories] = useState([])
+const CategoryPreview = ({ categories }) => {
 
 
-  useEffect(() => {
+  return (
+    <section className="py-16">
 
-    getCategories()
-      .then((data) => setCategories(data))
-
-  }, [])
-
-
-return (
-    <section className="py-20">
-     
-      <div className="mb-12">
+      <div className="text-center mb-10">
 
         <span className="
           text-[#7d8b72]
           text-xs
-          tracking-[0.3em]
+          tracking-[0.25em]
           uppercase
         ">
           Explora
@@ -31,83 +20,69 @@ return (
 
 
         <h2 className="
-          text-4xl
+          text-3xl
           font-serif
           text-[#3b2a24]
-          mt-3
+          mt-2
         ">
-          Nuestras creaciones
+          Nuestras categorías
         </h2>
 
       </div>
 
 
-      
       <div className="
         grid
-        grid-cols-2
-        gap-6
+        grid-cols-4
+        gap-5
       ">
 
 
         {
-          categories.map((category) => (
-
+          categories.map((category)=>(
+            
             <article
               key={category.id}
-             className="
-                 group
-                 relative
-                 bg-[#d9c8b3]/30
-                 p-8
-                 min-h-[220px]
-                 flex
-                 flex-col
-                 justify-end
-                 overflow-hidden
-                 transition-all
-                 duration-500
-                 hover:bg-[#3b2a24]
-                "
-             >
-              <div 
-               className="
-               absolute
-               top-0
-               left-0
-               w-full
-               h-1
-               bg-[#b86b52]
-               "
-             />
-              <h3
-                className="
-                  text-3xl
-                  font-serif
+              className="
+                group
+                bg-[#f7f1e8]
+                p-6
+              "
+            >
+
+              <div className="
+                h-24
+                bg-[#d9c8b3]
+                flex
+                items-center
+                justify-center
+              ">
+
+                <span className="
                   text-[#3b2a24]
-                  uppercase
-                  tracking-wide
-                  transition
-                  duration-500
-                  group-hover:text-[#f7f1e8]
-                "
-              >
+                  font-serif
+                  text-2xl
+                ">
+                  {category.name.charAt(0)}
+                </span>
+
+              </div>
+
+
+              <h3 className="
+                mt-4
+                font-serif
+                text-xl
+                text-[#3b2a24]
+              ">
                 {category.name}
               </h3>
 
 
-              <p
-                className="
-                  mt-3
-                  max-w-sm
-                  text-sm
-                  text-gray-700
-                  leading-relaxed
-                  transition
-                  duration-500
-                  group-hover:text-[#f7f1e8]
-                "
-              >
+              <p className="
+                mt-2
+                text-sm
+              ">
                 {category.description}
               </p>
 
@@ -124,5 +99,6 @@ return (
     </section>
   )
 }
+
 
 export default CategoryPreview
