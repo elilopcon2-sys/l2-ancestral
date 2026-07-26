@@ -1,9 +1,16 @@
-import React from 'react'
+import React from "react"
+import ItemDetailContainer from "../containers/ItemDetailContainer"
+
 
 const ProductDetaill = () => {
+
   return (
-    <h2>ProductDetaill</h2>
+    <div>
+      <ItemDetailContainer />
+
+    </div>
   )
 }
+
 
 export default ProductDetaill
