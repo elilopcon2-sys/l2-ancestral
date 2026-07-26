@@ -6,13 +6,7 @@ const Hero = () => {
   return (
      <section className="bg-[#f7f1e8] grid grid-cols-2 gap-8 items-center py-12">
 
-      <div className="p-6">
-
-        <img 
-          src={logo}
-          alt="L2 Ancestral"
-          className="w-16 mb-5"
-        />
+      <div className="p-4">   
 
         <span className="text-[#7d8b72] text-xs tracking-widest uppercase">
           Hecho a mano · Colombia

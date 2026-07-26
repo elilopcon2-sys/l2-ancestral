@@ -55,20 +55,31 @@ return (
 
             <article
               key={category.id}
-              className="
-                group
-                bg-[#d9c8b3]/40
-                p-8
-                min-h-[190px]
-                flex
-                flex-col
-                justify-end
-                transition-all
-                duration-500
-                hover:bg-[#3b2a24]
-              "
-            >
-
+             className="
+                 group
+                 relative
+                 bg-[#d9c8b3]/30
+                 p-8
+                 min-h-[220px]
+                 flex
+                 flex-col
+                 justify-end
+                 overflow-hidden
+                 transition-all
+                 duration-500
+                 hover:bg-[#3b2a24]
+                "
+             >
+              <div 
+               className="
+               absolute
+               top-0
+               left-0
+               w-full
+               h-1
+               bg-[#b86b52]
+               "
+             />
               <h3
                 className="
                   text-3xl
