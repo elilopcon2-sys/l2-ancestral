@@ -1,9 +1,10 @@
-import React from "react"
+import React, { useState } from 'react'
 import ItemVariants from './ItemVariants'
 
 
 const ItemDetail = ({ product }) => {
- 
+ const [selectedAroma, setSelectedAroma] = useState(null)
+ const [selectedColor, setSelectedColor] = useState(null)
   return (
     <section className="py-16">
 
@@ -27,6 +28,10 @@ const ItemDetail = ({ product }) => {
         
         <ItemVariants 
         variants={product.variants}
+        selectedAroma={selectedAroma}
+        setSelectedAroma={setSelectedAroma}
+        selectedColor={selectedColor}
+        setSelectedColor={setSelectedColor}
         />
         <p className="
           mt-4

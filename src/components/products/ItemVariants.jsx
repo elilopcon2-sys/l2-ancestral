@@ -1,12 +1,20 @@
 import React from 'react'
 
 
-const ItemVariants = ({ variants }) => {
+const ItemVariants = ({
+  variants,
+  selectedAroma,
+  setSelectedAroma,
+  selectedColor,
+  setSelectedColor
+}) => {
 
 
   return (
     <div className="mt-8">
-      
+
+
+      {/* AROMAS */}
       {
         variants?.aromas && (
 
@@ -31,16 +39,19 @@ const ItemVariants = ({ variants }) => {
 
                   <button
                     key={aroma}
-                    className="
+                    onClick={() => setSelectedAroma(aroma)}
+                    className={`
                       border
-                      border-[#d9c8b3]
                       px-4
                       py-2
                       text-sm
-                      text-[#3b2a24]
-                      hover:bg-[#f7f1e8]
                       transition
-                    "
+                      ${
+                        selectedAroma === aroma
+                        ? "bg-[#3b2a24] text-white border-[#3b2a24]"
+                        : "border-[#d9c8b3] text-[#3b2a24]"
+                      }
+                    `}
                   >
                     {aroma}
                   </button>
@@ -55,6 +66,9 @@ const ItemVariants = ({ variants }) => {
         )
       }
 
+
+
+      {/* COLORES */}
       {
         variants?.colors && (
 
@@ -79,19 +93,22 @@ const ItemVariants = ({ variants }) => {
 
                   <button
                     key={color.name}
-                    className="
+                    onClick={() => setSelectedColor(color)}
+                    className={`
                       flex
                       items-center
                       gap-2
                       border
-                      border-[#d9c8b3]
                       px-4
                       py-2
                       text-sm
-                      text-[#3b2a24]
-                      hover:bg-[#f7f1e8]
                       transition
-                    "
+                      ${
+                        selectedColor?.name === color.name
+                        ? "bg-[#3b2a24] text-white border-[#3b2a24]"
+                        : "border-[#d9c8b3] text-[#3b2a24]"
+                      }
+                    `}
                   >
 
                     <span
