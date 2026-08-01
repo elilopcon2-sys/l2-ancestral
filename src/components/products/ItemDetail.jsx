@@ -1,10 +1,27 @@
 import React, { useState } from 'react'
 import ItemVariants from './ItemVariants'
+import ItemCount from "./ItemCount"
 
 
 const ItemDetail = ({ product }) => {
  const [selectedAroma, setSelectedAroma] = useState(null)
  const [selectedColor, setSelectedColor] = useState(null)
+ const [quantity, setQuantity] = useState(1)
+
+ const handleAddToCart = () => {
+
+    const productToCart = {
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        aroma: selectedAroma,
+        color: selectedColor,
+        quantity
+    }
+
+    console.log(productToCart)
+
+}
   return (
     <section className="py-16">
 
@@ -17,7 +34,6 @@ const ItemDetail = ({ product }) => {
         ">
           {product.name}
         </h1>
-
 
         <p className="
           mt-4
@@ -33,6 +49,26 @@ const ItemDetail = ({ product }) => {
         selectedColor={selectedColor}
         setSelectedColor={setSelectedColor}
         />
+        <ItemCount
+        quantity={quantity}
+        setQuantity={setQuantity}
+        />
+        <button 
+            onClick={handleAddToCart}
+            className="
+            mt-8
+            w-full
+            bg-[#3b2a24]
+            text-white
+            py-3
+            uppercase
+            tracking-widest
+            hover:bg-[#56413a]
+            transition
+            "
+        >
+            Agregar al carrito
+        </button>
         <p className="
           mt-4
           text-xl

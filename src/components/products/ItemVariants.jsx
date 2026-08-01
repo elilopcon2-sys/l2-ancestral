@@ -12,9 +12,7 @@ const ItemVariants = ({
 
   return (
     <div className="mt-8">
-
-
-      {/* AROMAS */}
+   
       {
         variants?.aromas && (
 
@@ -66,9 +64,7 @@ const ItemVariants = ({
         )
       }
 
-
-
-      {/* COLORES */}
+      
       {
         variants?.colors && (
 
