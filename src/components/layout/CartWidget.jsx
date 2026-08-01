@@ -1,11 +1,11 @@
 import { FaShoppingBag } from "react-icons/fa"
 import { useContext } from "react"
-import { CartContext } from "../../contex/CartContex"
+import { CartContex } from "../../contex/CartContex"
 import { useNavigate } from "react-router-dom"
 
 const CartWidget = () => {
 
-    const { totalQuantity } = useContext(CartContext)
+    const { totalQuantity } = useContext(CartContex)
     const navigate = useNavigate()
 
     return (

@@ -1,64 +1,103 @@
-import { createContext, useState} from "react"
+import { createContext, useState } from "react"
 
-export const CartContext = createContext()
+export const CartContex = createContext()
 
 export const CartProvider = ({ children }) => {
 
     const [cart, setCart] = useState([])
-    console.log(cart)
-    
-    const addProduct = (product) => {
 
-     const existingProduct = cart.find((item) =>
-        item.id === product.id &&
-        item.aroma === product.aroma &&
-         item.color.name === product.color.name
-     )
+    // Determina si dos productos son la misma variante
+    const isSameProduct = (item, product) => {
 
-     if (existingProduct) {    
-
-        const updatedCart = cart.map((item) => {
-
-            if (
+        return (
             item.id === product.id &&
             item.aroma === product.aroma &&
-            item.color.name === product.color.name
-            ) {
-
-            return {
-            ...item,
-            quantity: item.quantity + product.quantity
-            }
-
-        }
-
-        return item
-
-        })
-
-        setCart(updatedCart)
-
-        }
-        else {
-        setCart([...cart, product])
-        }     
+            item.color?.name === product.color?.name
+        )
 
     }
 
-    const totalQuantity = cart.reduce((total, item) => {
+    // Agregar producto
+    const addProduct = (product) => {
 
-     return total + item.quantity
+        const existingProduct = cart.find((item) =>
+            isSameProduct(item, product)
+        )
 
-     }, 0)
+        if (existingProduct) {
 
+            const updatedCart = cart.map((item) => {
 
- return (
+                if (isSameProduct(item, product)) {
 
-        <CartContext.Provider value={{cart, addProduct, totalQuantity}}>
+                    return {
+                        ...item,
+                        quantity: item.quantity + product.quantity
+                    }
+
+                }
+
+                return item
+
+            })
+
+            setCart(updatedCart)
+            return
+
+        }
+
+        setCart([...cart, product])
+
+    }
+
+    // Eliminar producto
+    const removeProduct = (product) => {
+
+        const updatedCart = cart.filter((item) =>
+            !isSameProduct(item, product)
+        )
+
+        setCart(updatedCart)
+
+    }
+
+    // Vaciar carrito
+    const clearCart = () => {
+
+        setCart([])
+
+    }
+
+    // Cantidad total
+    const totalQuantity = cart.reduce((acc, product) => {
+
+        return acc + product.quantity
+
+    }, 0)
+
+    // Precio total
+    const totalPrice = cart.reduce((acc, product) => {
+
+        return acc + (product.price * product.quantity)
+
+    }, 0)
+
+    return (
+
+        <CartContex.Provider
+            value={{
+                cart,
+                addProduct,
+                removeProduct,
+                clearCart,
+                totalQuantity,
+                totalPrice
+            }}
+        >
 
             {children}
 
-        </CartContext.Provider>
+        </CartContex.Provider>
 
     )
 

@@ -1,16 +1,32 @@
 import { useContext } from "react"
-import { CartContext } from "../contex/CartContex"
+import { CartContex } from "../contex/CartContex"
+import CartList from "../components/cart/CartList"
+
 
 const CartContainer = () => {
 
-    const { cart } = useContext(CartContext)
-
-    console.log(cart)
+    const {
+        cart,
+        totalPrice,
+        clearCart
+    } = useContext(CartContex)
 
     return (
+        <div>
 
-        <h1>Carrito</h1>
+            <CartList cart={cart} />
 
+            <hr />
+
+            <h2>
+                Total: ${totalPrice.toLocaleString()}
+            </h2>
+
+            <button onClick={clearCart}>
+                Vaciar carrito
+            </button>
+
+        </div>
     )
 
 }
