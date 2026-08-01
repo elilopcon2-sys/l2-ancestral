@@ -1,12 +1,14 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from "react"
 import ItemVariants from './ItemVariants'
 import ItemCount from "./ItemCount"
+import { CartContext } from "../../contex/CartContex"
 
 
 const ItemDetail = ({ product }) => {
  const [selectedAroma, setSelectedAroma] = useState(null)
  const [selectedColor, setSelectedColor] = useState(null)
  const [quantity, setQuantity] = useState(1)
+ const { addProduct } = useContext(CartContext)
 
  const handleAddToCart = () => {
 
@@ -17,10 +19,8 @@ const ItemDetail = ({ product }) => {
         aroma: selectedAroma,
         color: selectedColor,
         quantity
-    }
-
-    console.log(productToCart)
-
+    }    
+        addProduct(productToCart)
 }
   return (
     <section className="py-16">
@@ -76,7 +76,6 @@ const ItemDetail = ({ product }) => {
         ">
           ${product.price.toLocaleString("es-CO")} COP
         </p>
-
 
       </div>
 

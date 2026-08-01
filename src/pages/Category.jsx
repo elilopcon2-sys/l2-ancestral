@@ -1,14 +1,13 @@
-import React from 'react'
-import { useParams } from "react-router-dom"
-
-
+import CategoryProductsContainer from "../containers/CategoryProductsContainer"
 
 const Category = () => {
- const { categoryName } = useParams()
-  return (
- 
-    <h2> Categoria:{categoryName} </h2>
-  )
+
+    return (
+
+        <CategoryProductsContainer />
+
+    )
+
 }
 
 export default Category
