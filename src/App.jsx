@@ -5,6 +5,7 @@ import Category from "./pages/Category"
 import Checkout from "./pages/Checkout"
 import Cart from "./pages/Cart"
 import ProductDetaill from "./pages/ProductDetaill"
+import Footer from "./components/layout/Footer"
 
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
       </Routes>
+    <Footer />
   </>
   )
 }
