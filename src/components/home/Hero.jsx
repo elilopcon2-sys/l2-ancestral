@@ -23,7 +23,25 @@ const Hero = () => {
           regalos con intención y espacios que se sienten propios.
         </p>
 
-        <button className="mt-6 bg-[#3b2a24] text-[#f7f1e8] px-5 py-3 rounded-full">
+        <button
+          onClick={() =>
+            document
+              .getElementById("products")
+              ?.scrollIntoView({
+                behavior: "smooth"
+              })
+          }
+          className="
+            mt-6
+            bg-[#3b2a24]
+            text-[#f7f1e8]
+            px-5
+            py-3
+            rounded-full
+            hover:bg-[#56413a]
+            transition
+          "
+        >
           Explorar la colección
         </button>
 
