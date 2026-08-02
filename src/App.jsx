@@ -6,6 +6,7 @@ import Checkout from "./pages/Checkout"
 import Cart from "./pages/Cart"
 import ProductDetaill from "./pages/ProductDetaill"
 import Footer from "./components/layout/Footer"
+import { ToastContainer } from "react-toastify"
 
 
 function App() {
@@ -20,6 +21,15 @@ function App() {
         <Route path="/checkout" element={<Checkout />} />
       </Routes>
     <Footer />
+    <ToastContainer
+    position="bottom-right"
+    autoClose={2500}
+    hideProgressBar={false}
+    newestOnTop
+    closeOnClick
+    pauseOnHover
+    theme="light"
+    />
   </>
   )
 }

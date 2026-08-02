@@ -2,6 +2,7 @@ import React, { useContext, useState } from "react"
 import ItemVariants from './ItemVariants'
 import ItemCount from "./ItemCount"
 import { CartContex } from "../../contex/CartContex"
+import { toast } from "react-toastify"
 
 
 const ItemDetail = ({ product }) => {
@@ -11,6 +12,16 @@ const ItemDetail = ({ product }) => {
  const { addProduct } = useContext(CartContex)
 
  const handleAddToCart = () => {
+  
+    if (product.variants?.aromas && !selectedAroma) {
+        alert("Debes seleccionar un aroma.")
+        return
+    }
+
+    if (product.variants?.colors && !selectedColor) {
+        alert("Debes seleccionar un color.")
+        return
+    }
 
     const productToCart = {
     id: product.id,
@@ -22,6 +33,7 @@ const ItemDetail = ({ product }) => {
     quantity
     }   
         addProduct(productToCart)
+        toast.success(`${product.name} agregado al carrito 🕯️`)
 }
   return (
     <section className="py-16">
