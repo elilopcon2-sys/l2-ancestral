@@ -102,7 +102,7 @@ npm install react-icons
 Clona el repositorio:
 
 ```bash
-git clone https://github.com/TU-USUARIO/l2-ancestral.git
+git clone https://github.com/elilopcon2-sys/l2-ancestral.git
 ```
 
 Ingresa al proyecto:
