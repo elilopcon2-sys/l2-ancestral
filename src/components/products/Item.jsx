@@ -23,19 +23,18 @@ const Item = ({ product }) => {
                 duration-500
                 group-hover:scale-[1.02]
             "
-        >
+        >           
       
-      
-      
-        <span
-          className="
-            text-[#3b2a24]
-            font-serif
-            text-3xl
-          "
-        >
-          Imagen
-        </span>
+        <img
+        src={product.image}
+        alt={product.name}
+        className="
+            w-full
+            h-72
+            object-cover
+            rounded-lg
+        "
+        />
 
       </div>
       <div className="pt-6 text-center">

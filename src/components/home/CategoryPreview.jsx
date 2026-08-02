@@ -41,50 +41,71 @@ const CategoryPreview = ({ categories }) => {
         {
           categories.map((category)=>(
             
-            <article
-              key={category.id}
+              <article
+                key={category.id}
+                className="
+                  group
+                  bg-white
+                  rounded-2xl
+                  overflow-hidden
+                  border
+                  border-[#ece5dc]
+                  shadow-sm
+                  hover:shadow-xl
+                  hover:-translate-y-1
+                  transition-all
+                  duration-300
+                "
+              >
+
+              <div
               className="
-                group
-                bg-[#f7f1e8]
-                p-6
+                w-full
+                h-60
+                object-cover
+                transition-transform
+                duration-500
+                group-hover:scale-110
               "
-            >
+              >
 
-              <div className="
-                h-24
-                bg-[#d9c8b3]
-                flex
-                items-center
-                justify-center
-              ">
-
-                <span className="
-                  text-[#3b2a24]
-                  font-serif
-                  text-2xl
-                ">
-                  {category.name.charAt(0)}
-                </span>
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  className="
+                    w-full
+                    h-full
+                    object-cover
+                    transition
+                    duration-300
+                    group-hover:scale-105
+                  "
+                />
 
               </div>
+              <div className="p-6">
 
+                <h3
+                  className="
+                    font-serif
+                    text-xl
+                    text-[#3b2a24]
+                  "
+                >
+                  {category.name}
+                </h3>
 
-              <h3 className="
-                mt-4
-                font-serif
-                text-xl
-                text-[#3b2a24]
-              ">
-                {category.name}
-              </h3>
+                <p
+                  className="
+                    mt-2
+                    text-sm
+                  "
+                >
+                  {category.description}
+                </p>
 
-
-              <p className="
-                mt-2
-                text-sm
-              ">
-                {category.description}
-              </p>
+              </div>
+             
 
 
             </article>
