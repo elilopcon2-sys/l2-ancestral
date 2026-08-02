@@ -13,69 +13,97 @@ const ItemDetail = ({ product }) => {
  const handleAddToCart = () => {
 
     const productToCart = {
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        aroma: selectedAroma,
-        color: selectedColor,
-        quantity
-    }    
+    id: product.id,
+    name: product.name,
+    image: product.image,
+    price: product.price,
+    aroma: selectedAroma,
+    color: selectedColor,
+    quantity
+    }   
         addProduct(productToCart)
 }
   return (
     <section className="py-16">
+      <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 gap-12">
 
-      <div className="max-w-6xl mx-auto px-6">
+          <div>
 
-        <h1 className="
-          text-4xl
-          font-serif
-          text-[#3b2a24]
-        ">
-          {product.name}
-        </h1>
+              <img
+                  src={product.image}
+                  alt={product.name}
+                  className="
+                      w-full
+                      h-[600px]
+                      object-cover
+                      rounded-xl
+                  "
+              />
 
-        <p className="
-          mt-4
-          text-gray-700
-        ">
-          {product.description}
-        </p>
-        
-        <ItemVariants 
-        variants={product.variants}
-        selectedAroma={selectedAroma}
-        setSelectedAroma={setSelectedAroma}
-        selectedColor={selectedColor}
-        setSelectedColor={setSelectedColor}
-        />
-        <ItemCount
-        quantity={quantity}
-        setQuantity={setQuantity}
-        />
-        <button 
-            onClick={handleAddToCart}
-            className="
-            mt-8
-            w-full
-            bg-[#3b2a24]
-            text-white
-            py-3
-            uppercase
-            tracking-widest
-            hover:bg-[#56413a]
-            transition
-            "
-        >
-            Agregar al carrito
-        </button>
-        <p className="
-          mt-4
-          text-xl
-          text-[#3b2a24]
-        ">
-          ${product.price.toLocaleString("es-CO")} COP
-        </p>
+          </div>
+
+          <div>
+
+              <h1
+                  className="
+                      text-4xl
+                      font-serif
+                      text-[#3b2a24]
+                  "
+              >
+                  {product.name}
+              </h1>
+
+              <p
+                  className="
+                      mt-4
+                      text-gray-700
+                  "
+              >
+                  {product.description}
+              </p>
+
+              <ItemVariants
+                  variants={product.variants}
+                  selectedAroma={selectedAroma}
+                  setSelectedAroma={setSelectedAroma}
+                  selectedColor={selectedColor}
+                  setSelectedColor={setSelectedColor}
+              />
+
+              <ItemCount
+                  quantity={quantity}
+                  setQuantity={setQuantity}
+              />
+
+              <button
+                  onClick={handleAddToCart}
+                  className="
+                      mt-8
+                      w-full
+                      bg-[#3b2a24]
+                      text-white
+                      py-3
+                      uppercase
+                      tracking-widest
+                      hover:bg-[#56413a]
+                      transition
+                  "
+              >
+                  Agregar al carrito
+              </button>
+
+              <p
+                  className="
+                      mt-4
+                      text-xl
+                      text-[#3b2a24]
+                  "
+              >
+                  ${product.price.toLocaleString("es-CO")} COP
+              </p>
+
+          </div>
 
       </div>
 
