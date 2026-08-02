@@ -1,8 +1,9 @@
 import React from 'react'
+import CheckoutContainer from '../containers/CheckoutContainer'
 
 const Checkout = () => {
   return (
-    <h2>Checkout</h2>
+    <CheckoutContainer/>
   )
 }
 
