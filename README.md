@@ -179,6 +179,14 @@ src
 
 ---
 
+## 🔗 Enlaces
+
+**Repositorio:**  
+https://github.com/elilopcon2-sys/l2-ancestral
+
+**Demo:**  
+https://l2-ancestral.vercel.app
+
 ## 👩‍💻 Autora
 
 **Elizabeth López Conde**
