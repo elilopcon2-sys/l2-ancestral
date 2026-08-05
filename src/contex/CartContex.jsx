@@ -1,10 +1,24 @@
-import { createContext, useState } from "react"
+import { createContext, useState, useEffect } from "react"
 
 export const CartContex = createContext()
 
 export const CartProvider = ({ children }) => {
 
-    const [cart, setCart] = useState([])
+    // Cargar carrito desde localStorage
+    const [cart, setCart] = useState(() => {
+
+        const savedCart = localStorage.getItem("cart")
+
+        return savedCart ? JSON.parse(savedCart) : []
+
+    })
+
+    // Guardar carrito cada vez que cambie
+    useEffect(() => {
+
+        localStorage.setItem("cart", JSON.stringify(cart))
+
+    }, [cart])
 
     // Determina si dos productos son la misma variante
     const isSameProduct = (item, product) => {
@@ -65,6 +79,7 @@ export const CartProvider = ({ children }) => {
     const clearCart = () => {
 
         setCart([])
+        localStorage.removeItem("cart")
 
     }
 

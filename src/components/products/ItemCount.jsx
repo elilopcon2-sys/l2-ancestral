@@ -1,22 +1,30 @@
-import React from 'react'
+import React from "react"
 
 const ItemCount = ({
   quantity,
-  setQuantity
+  setQuantity,
+  stock
 }) => {
 
-
   const increase = () => {
-    setQuantity(quantity + 1)
-  }
 
+    if (quantity < stock) {
+
+      setQuantity(quantity + 1)
+
+    }
+
+  }
 
   const decrease = () => {
-    if (quantity > 1) {
-      setQuantity(quantity - 1)
-    }
-  }
 
+    if (quantity > 1) {
+
+      setQuantity(quantity - 1)
+
+    }
+
+  }
 
   return (
 
@@ -33,11 +41,11 @@ const ItemCount = ({
         Cantidad
       </h3>
 
-
       <div className="flex items-center gap-4">
 
         <button
           onClick={decrease}
+          disabled={quantity === 1}
           className="
             w-10
             h-10
@@ -47,11 +55,12 @@ const ItemCount = ({
             text-[#3b2a24]
             hover:bg-[#f7f1e8]
             transition
+            disabled:opacity-40
+            disabled:cursor-not-allowed
           "
         >
           −
         </button>
-
 
         <span
           className="
@@ -65,9 +74,9 @@ const ItemCount = ({
           {quantity}
         </span>
 
-
         <button
           onClick={increase}
+          disabled={quantity === stock}
           className="
             w-10
             h-10
@@ -77,6 +86,8 @@ const ItemCount = ({
             text-[#3b2a24]
             hover:bg-[#f7f1e8]
             transition
+            disabled:opacity-40
+            disabled:cursor-not-allowed
           "
         >
           +
@@ -84,11 +95,20 @@ const ItemCount = ({
 
       </div>
 
+      <p
+        className="
+          mt-4
+          text-sm
+          text-gray-500
+        "
+      >
+        Stock disponible: {stock} unidades
+      </p>
 
-      
     </div>
 
   )
+
 }
 
 export default ItemCount

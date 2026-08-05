@@ -4,21 +4,50 @@ import heroImage from "../../assets/images/hero-l2-ancestral.jpeg"
 
 const Hero = () => {
   return (
-     <section className="bg-[#f7f1e8] grid grid-cols-2 gap-8 items-center py-12">
+        <section
+          className="
+            bg-[#f7f1e8]
+            grid
+            grid-cols-1
+            lg:grid-cols-2
+            gap-10
+            items-center
+            py-12
+            px-6
+            lg:px-16
+          "
+        >
 
-      <div className="p-4">   
+        <div
+          className="
+            p-2
+            lg:p-4
+            text-center
+            lg:text-left
+          "
+        >
 
         <span className="text-[#7d8b72] text-xs tracking-widest uppercase">
           Hecho a mano · Colombia
         </span>
 
-        <h2 className="text-5xl font-serif text-[#3b2a24] leading-none mt-2">
+        <h2 className="text-4xl md:text-5x1 font-serif text-[#3b2a24] leading-none mt-2">
           Objetos que
           <br />
           encienden historias.
         </h2>
 
-        <p className="mt-5 text-gray-700">
+        <p
+          className="
+            mt-5
+            text-gray-700
+            text-base
+            md:text-lg
+            max-w-lg
+            mx-auto
+            lg:mx-0
+          "
+        >
           Velas y tejidos artesanales para rituales cotidianos,
           regalos con intención y espacios que se sienten propios.
         </p>
@@ -33,13 +62,16 @@ const Hero = () => {
           }
           className="
             mt-6
+            w-full
+            sm: w-auto
             bg-[#3b2a24]
             text-[#f7f1e8]
             px-5
             py-3
             rounded-full
             hover:bg-[#56413a]
-            transition
+            transition          
+            
           "
         >
           Explorar la colección
@@ -48,7 +80,15 @@ const Hero = () => {
        </div>
 
 
-       <div className="h-[600px] overflow-hidden rounded-3xl">
+        <div
+          className="
+            h-[320px]
+            md:h-[500px]
+            lg:h-[600px]
+            overflow-hidden
+            rounded-3xl
+          "
+        >
         <img
         src={heroImage}
         alt="Productos artesanales L2 Ancestral"
